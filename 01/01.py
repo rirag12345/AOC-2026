@@ -12,20 +12,20 @@ def read_input() -> list[int]:
 
 
 def solve_part_one() -> int:
-    """Print the product of the three most frequent values.
+    """Return the product of the three most frequent values.
 
     Counts occurrences in a dictionary and sorts the keys by their count.
     """
 
     values = read_input()
-    counts = defaultdict(int)
+    counts: defaultdict[int, int] = defaultdict(int)
     result = 1
 
     for x in values:
         counts[x] += 1
 
     # Using a min-heap here would probably be more efficient, however for inputs this small it is not worth the effort
-    largest_three = sorted(counts, key=lambda k: counts[k], reverse=True)[:3]
+    largest_three: list[int] = sorted(counts, key=lambda k: counts[k], reverse=True)[:3]
 
     for y in largest_three:
         result *= y
@@ -34,18 +34,20 @@ def solve_part_one() -> int:
 
 
 def solve_part_two() -> int:
-    """print the product of the three least frequent values.
+    """Return the product of the three least frequent values.
     Counts occurrences in a dictionary and sorts the keys by their count.
     """
     values = read_input()
-    counts = defaultdict(int)
+    counts: defaultdict[int, int] = defaultdict(int)
     result = 1
 
     for x in values:
         counts[x] += 1
 
     # This is almost identical to the solution of part one, but since we are looking for the smallest values we don't need to reverse the list
-    largest_three = sorted(counts, key=lambda k: counts[k], reverse=False)[:3]
+    largest_three: list[int] = sorted(counts, key=lambda k: counts[k], reverse=False)[
+        :3
+    ]
 
     for y in largest_three:
         result *= y
