@@ -1,0 +1,57 @@
+from collections import defaultdict
+
+
+def main():
+    print(f"part one is: {solve_part_one()}")
+    print(f"part two is: {solve_part_two()}")
+
+
+def read_input() -> list[int]:
+    with open("input.txt", "r") as file:
+        return [int(x) for x in file]
+
+
+def solve_part_one() -> int:
+    """Print the product of the three most frequent values.
+
+    Counts occurrences in a dictionary and sorts the keys by their count.
+    """
+
+    values = read_input()
+    counts = defaultdict(int)
+    result = 1
+
+    for x in values:
+        counts[x] += 1
+
+    # Using a min-heap here would probably be more efficient, however for inputs this small it is not worth the effort
+    largest_three = sorted(counts, key=lambda k: counts[k], reverse=True)[:3]
+
+    for y in largest_three:
+        result *= y
+
+    return result
+
+
+def solve_part_two() -> int:
+    """print the product of the three least frequent values.
+    Counts occurrences in a dictionary and sorts the keys by their count.
+    """
+    values = read_input()
+    counts = defaultdict(int)
+    result = 1
+
+    for x in values:
+        counts[x] += 1
+
+    # This is almost identical to the solution of part one, but since we are looking for the smallest values we don't need to reverse the list
+    largest_three = sorted(counts, key=lambda k: counts[k], reverse=False)[:3]
+
+    for y in largest_three:
+        result *= y
+
+    return result
+
+
+if __name__ == "__main__":
+    main()
