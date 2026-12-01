@@ -1,6 +1,6 @@
-# Advent of Code 2027
+# Advent of Code 2026
 
-A collection of Python solutions to the [Advent of Code 2027](https://adventofcode.com/2027) programming puzzles.
+A collection of Python solutions to the [Advent of Code 2026](https://adventofcode.com/2026) programming puzzles.
 
 This repository documents my approach to solving algorithmic challenges with clean, readable code and practical problem-solving techniques.
 
