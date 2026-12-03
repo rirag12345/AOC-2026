@@ -1,14 +1,11 @@
+from pathlib import Path
 from collections import defaultdict
+from aoc_2026.utils.input import read_input
 
 
 def main():
     print(f"part one is: {solve_part_one()}")
     print(f"part two is: {solve_part_two()}")
-
-
-def read_input() -> list[int]:
-    with open("input.txt", "r") as file:
-        return [int(x) for x in file]
 
 
 def solve_part_one() -> int:
@@ -17,7 +14,7 @@ def solve_part_one() -> int:
     Counts occurrences in a dictionary and sorts the keys by their count.
     """
 
-    values = read_input()
+    values = read_input(Path(__file__).parent / "input.txt")
     counts: defaultdict[int, int] = defaultdict(int)
     result = 1
 
@@ -37,7 +34,7 @@ def solve_part_two() -> int:
     """Return the product of the three least frequent values.
     Counts occurrences in a dictionary and sorts the keys by their count.
     """
-    values = read_input()
+    values = read_input(Path(__file__).parent / "input.txt")
     counts: defaultdict[int, int] = defaultdict(int)
     result = 1
 
