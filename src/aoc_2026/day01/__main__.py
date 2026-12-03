@@ -14,7 +14,7 @@ def solve_part_one() -> int:
     Counts occurrences in a dictionary and sorts the keys by their count.
     """
 
-    values = read_input(Path(__file__).parent / "input.txt")
+    values = [int(value) for value in read_input(Path(__file__).parent / "input.txt")]
     counts: defaultdict[int, int] = defaultdict(int)
     result = 1
 
@@ -34,7 +34,7 @@ def solve_part_two() -> int:
     """Return the product of the three least frequent values.
     Counts occurrences in a dictionary and sorts the keys by their count.
     """
-    values = read_input(Path(__file__).parent / "input.txt")
+    values = [int(value) for value in read_input(Path(__file__).parent / "input.txt")]
     counts: defaultdict[int, int] = defaultdict(int)
     result = 1
 

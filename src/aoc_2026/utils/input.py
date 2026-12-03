@@ -1,5 +1,6 @@
 from pathlib import Path
 
-def read_input(path: Path) -> list[int]:
+
+def read_input(path: Path) -> list[str]:
     with open(path, "r") as file:
-        return [int(x) for x in file]
+        return [x for x in file]
