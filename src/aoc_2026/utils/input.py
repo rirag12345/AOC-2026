@@ -2,12 +2,11 @@ from pathlib import Path
 
 
 def read_input(path: Path) -> list[str]:
-    """Read the text from the given file"""
-    with open(path, "r") as file:
-        return [x for x in file]
+    """Read a text file and return its non-empty lines."""
+    return path.read_text(encoding="utf-8").splitlines()
 
 
 def read_input_split_chars(path: Path) -> list[str]:
-    """Read the text from the given file and split into seperate characters (ignoring whitespaces)"""
-    with open(path, "r") as file:
-        return [c for c in file.read() if not c.isspace()]
+    """Read a text file and return every non-whitespace character."""
+    text = path.read_text(encoding="utf-8")
+    return [character for character in text if not character.isspace()]

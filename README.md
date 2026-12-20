@@ -6,25 +6,44 @@ This repository documents my approach to solving algorithmic challenges with cle
 
 ## Progress
 
-| Day | Challenge | Parts | Solution |
-| --- | --- | --- | --- |
-| [01](./01/) | Dusty Shed | 1 and 2 | [01.py](./01/01.py) |
-
-## Day 1: Dusty Shed
-
-The challenge requires analyzing a list of container IDs and multiplying the IDs with the highest and lowest frequencies.
-
-- **Part 1:** Counts ID occurrences, identifies the three most frequent IDs, and calculates their product.
-- **Part 2:** Applies the same frequency analysis to identify the three least frequent IDs.
-- **Implementation:** Uses a dictionary-backed counter for efficient grouping and sorting to rank the results.
+| Day                         | Challenge            | Parts   | Solution                                        |
+|-----------------------------|----------------------|---------|-------------------------------------------------|
+| [01](./src/aoc_2026/day01/) | Dusty Shed           | 1 and 2 | [solution.py](./src/aoc_2026/day01/solution.py) |
+| [02](./src/aoc_2026/day02/) | Fulminating Farmland | 1       | [solution.py](./src/aoc_2026/day02/solution.py) |
 
 ## Repository Structure
 
-Each day is organized in its own directory:
+Each day is organized as a Python package under `src/aoc_2026/dayXX/`:
 
 - `problem.txt` — the complete puzzle description
 - `input.txt` — the puzzle input used to calculate the answer
-- `xx.py` — the Python implementation
+- `solution.py` — testable puzzle logic
+- `__main__.py` — direct module entry point
+
+## Running solutions
+
+Use the installed CLI:
+
+```bash
+uv run aoc-2026 1
+uv run aoc-2026 2
+```
+
+Or run a day directly:
+
+```bash
+uv run python -m aoc_2026.day01
+uv run python -m aoc_2026.day02
+```
+
+## Development
+
+```bash
+uv sync --group dev
+uv run pytest
+uv run ruff check .
+uv run ruff format .
+```
 
 ## Technologies
 
